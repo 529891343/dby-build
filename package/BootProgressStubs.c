@@ -373,3 +373,9 @@ __attribute__((weak)) unsigned int native_pmap_user_mappings(unsigned int ppnum,
 // the probe is not in the image; the probe function does nothing.
 __attribute__((weak)) char native_gpusmmu_census[6][120];
 __attribute__((weak)) void sheng_gpu_smmu_probe(void) {}
+
+// ---- CI round A: legacy display archive is off (round A2) but its counter is still referenced ----
+// CONFIG_XNU_NATIVE_LEGACY_DISPLAY is off so libNativeLegacyDisplay.late.a is not linked; BootLog.c's
+// weak_import reference to this counter still has to resolve at the kernel link. Zero reads as
+// "no frames presented", which is the truth while the display archive is absent.
+__attribute__((weak)) volatile uint64_t native_legacy_visible_sum[2];
