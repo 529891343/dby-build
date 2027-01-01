@@ -61,8 +61,8 @@ include = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "ShengUfs", "VirtioMmioBloc
 #   这块分区里放着本机的 iPadOS 根卷：任何时候都不重新镜像它。
 # ---------------------------------------------------------------------------
 [userdata]
-first_lba = 0x445000
-last_lba = 0x10C63FF
+first_lba = 0x29B600
+last_lba = 0x1D455FF
 lba_bytes = 4096
 windows = [
   { name = "OS", component = "OS" },
