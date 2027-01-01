@@ -59,7 +59,7 @@ DEMOTIONS = [
     '-Wno-missing-designated-field-initializers',
     '-Wno-c99-designator',
     '-Wno-reorder-init-list',
-    '-Wno-unnecessary-virtual-specifier',
+    '',
 ]
 
 # -Weverything is what the kernel's own compile uses, but the kernel never turns warnings into
