@@ -228,3 +228,22 @@ __attribute__((weak)) char native_cpufreq_census[24][120];
 __attribute__((weak)) uint32_t dby_reset_mark_rc;
 __attribute__((weak)) uint32_t dby_reset_mark_before;
 __attribute__((weak)) uint32_t dby_reset_mark_after;
+
+// ---- CI round A: RPMh helpers while the legacy display archive is off ----
+// package/QcomRpmh.c is compiled only into the archive build-gop-legacy-display.py makes.
+// DbyCamera and DbyPcie still call these helpers, so weak no-ops answer "not available"
+// until that archive is restored (round B, with a prelink candidate).
+#include <stddef.h>
+typedef struct { uint32_t address; uint16_t levels[16]; unsigned level_count; } DbyStubQcomRpmhResource;
+typedef struct { uint32_t offset, value; } DbyStubQcomRpmhWrite;
+typedef struct { uint32_t tcs_stride, cmd_stride, irq_status, irq_clear, wait_for_cmpl, control, status, cmd_enable, cmd_msgid, cmd_addr, cmd_data; } DbyStubQcomRscLayout;
+__attribute__((weak)) int qcom_cmd_db_find(const uint8_t *db, size_t bytes, const char *name, DbyStubQcomRpmhResource *out)
+{ (void)db; (void)bytes; (void)name; (void)out; return -1; }
+__attribute__((weak)) int qcom_rpmh_level_index(const DbyStubQcomRpmhResource *r, uint32_t level, uint32_t *index)
+{ (void)r; (void)level; (void)index; return -1; }
+__attribute__((weak)) DbyStubQcomRscLayout qcom_rsc_layout(uint32_t drv_id)
+{ DbyStubQcomRscLayout l = {0}; (void)drv_id; return l; }
+__attribute__((weak)) unsigned qcom_rpmh_active_request(const DbyStubQcomRscLayout *l, unsigned tcs, const uint32_t *addresses, const uint32_t *values, unsigned count, DbyStubQcomRpmhWrite *writes, unsigned capacity)
+{ (void)l; (void)tcs; (void)addresses; (void)values; (void)count; (void)writes; (void)capacity; return 0; }
+__attribute__((weak)) unsigned qcom_rpmh_finish(const DbyStubQcomRscLayout *l, unsigned tcs, DbyStubQcomRpmhWrite *writes, unsigned capacity)
+{ (void)l; (void)tcs; (void)writes; (void)capacity; return 0; }
