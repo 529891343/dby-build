@@ -58,7 +58,7 @@ INITIALIZER = '__GLOBAL__sub_I_DbyTorchIos.cpp'
 HEADERS = ['DbyTorchRegs.h', 'DbyTorchText.h', 'DbyTorchSpmi.h', 'DbyTorchCore.h', 'DbyTorchIos.h', 'DbyTorch.h']
 WARNINGS = ['-Wall', '-Werror', '-Wextra',
             '-Wno-missing-designated-field-initializers', '-Wno-c99-designator', '-Wno-reorder-init-list',
-            '-Wno-unnecessary-virtual-specifier',
+            '',
             # osfmk/vm/vm_kern.h:793 and :841, through IOKit/system.h, which every IOLib.h user gets.
             '-Wno-deprecated-enum-enum-conversion']
 # Everything the kernel may take from this archive; the C++ IOKit/libkern names (__Z...) are allowed by shape.
