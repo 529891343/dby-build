@@ -60,7 +60,7 @@ DEMOTIONS = [
     '-Wno-missing-designated-field-initializers',
     '-Wno-c99-designator',
     '-Wno-reorder-init-list',
-    '-Wno-unnecessary-virtual-specifier',
+    '',
 ]
 
 DROPPED = {'-Weverything'}
