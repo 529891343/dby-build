@@ -211,7 +211,7 @@ WARNINGS = (
     '-Wno-missing-designated-field-initializers',
     '-Wno-reorder-init-list',
     '-Wno-deprecated-enum-enum-conversion',
-    '',
+    '-Wno-unnecessary-virtual-specifier',
 )
 
 # Symbols every object set above must define. The first group is the pinned
