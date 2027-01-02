@@ -247,3 +247,10 @@ __attribute__((weak)) unsigned qcom_rpmh_active_request(const DbyStubQcomRscLayo
 { (void)l; (void)tcs; (void)addresses; (void)values; (void)count; (void)writes; (void)capacity; return 0; }
 __attribute__((weak)) unsigned qcom_rpmh_finish(const DbyStubQcomRscLayout *l, unsigned tcs, DbyStubQcomRpmhWrite *writes, unsigned capacity)
 { (void)l; (void)tcs; (void)writes; (void)capacity; return 0; }
+
+// CI round A (continued): legacy display probe / GOP presenter entry points the kernel calls weakly.
+__attribute__((weak)) void dby_dpu_probe(void) {}
+__attribute__((weak)) void dby_dpu_timeline(unsigned now) { (void)now; }
+__attribute__((weak)) unsigned native_gop_handoff_call(unsigned op, void *task, const void *in, unsigned long inSize, void *out, unsigned long outSize)
+{ (void)op; (void)task; (void)in; (void)inSize; (void)out; (void)outSize; return 0xE00002C7u; }
+__attribute__((weak)) void *native_gop_handoff_memory(void) { return 0; }
