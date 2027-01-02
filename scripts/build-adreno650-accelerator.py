@@ -127,7 +127,7 @@ def main():
         elif not v.startswith('-W') and v not in ('-MD', '-MP'):
             cmd.append(v)
         i += 1
-    cmd += ['-Wno-unused-parameter', '', '-Wno-c99-designator',
+    cmd += ['-Wno-unused-parameter', '-Wno-unnecessary-virtual-specifier', '-Wno-c99-designator',
             '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion', '-Wno-overloaded-virtual',
             '-I', str(tree / '.cache/xnu-work/osfmk')]
     subprocess.run(cmd, cwd=record['directory'], check=True)
