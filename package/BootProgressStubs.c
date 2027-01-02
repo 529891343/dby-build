@@ -379,3 +379,8 @@ __attribute__((weak)) void sheng_gpu_smmu_probe(void) {}
 // weak_import reference to this counter still has to resolve at the kernel link. Zero reads as
 // "no frames presented", which is the truth while the display archive is absent.
 __attribute__((weak)) volatile uint64_t native_legacy_visible_sum[2];
+
+// CI round A (continued): the rest of the legacy display counters BootLog.c reads as weak_import.
+__attribute__((weak)) volatile uint32_t native_legacy_direct[9];
+__attribute__((weak)) volatile uint32_t native_legacy_gop_gate[2];
+__attribute__((weak)) volatile uint32_t native_legacy_visible[272];
